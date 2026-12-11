@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d2c">
+<meta name="description" content="BHAROSA - भरोसा रखो। जिंदगी, उम्मीद, विश्वास और सकारात्मक सोच के हिंदी संदेश।">
+<title>❤️ BHAROSA - भरोसा रखो</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:18px;color:#fff;font-family:Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 50% 18%,#ffe6a7 0%,#e9a45d 8%,transparent 35%),
+ radial-gradient(ellipse at 50% 40%,#8b5787 0%,transparent 55%),
+ linear-gradient(180deg,#17264b 0%,#392b59 42%,#9a5268 72%,#f0a66c 100%);
+ min-height:100vh;overflow-x:hidden;position:relative
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:
+ radial-gradient(circle,#fff 1px,transparent 2px) 10px 20px/95px 95px,
+ radial-gradient(circle,#ffe9ad 1px,transparent 2px) 40px 60px/130px 130px;
+ opacity:.45;animation:starGlow 4s ease-in-out infinite alternate
+}
+body:after{
+ content:"";position:fixed;bottom:0;left:0;width:100%;height:34vh;
+ pointer-events:none;z-index:0;
+ background:
+ linear-gradient(140deg,transparent 35%,#18213b 35.2% 55%,transparent 55.2%) 0 0/55% 100%,
+ linear-gradient(220deg,transparent 35%,#202541 35.2% 60%,transparent 60.2%) 100% 0/65% 100%,
+ linear-gradient(180deg,transparent 0%,#111a32 75%);
+ background-repeat:no-repeat
+}
+@keyframes starGlow{from{opacity:.25}to{opacity:.7}}
+.wrap{max-width:720px;margin:auto;position:relative;z-index:1}
+.hero,.panel{
+ border:1px solid #ffffff30;border-radius:24px;
+ background:#ffffff12;backdrop-filter:blur(12px);
+ box-shadow:0 15px 40px #0005;padding:23px;margin-bottom:18px
+}
+.hero{text-align:center;padding:35px 18px}
+.sun{font-size:65px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+h1{font-size:clamp(38px,10vw,62px);color:#ffdc8a;margin:8px 0;text-shadow:0 0 20px #ffb83d}
+h2{color:#ffdc8a;margin-top:5px}
+p{line-height:1.8;color:#eee}
+.quote{
+ background:linear-gradient(135deg,#54376d,#34234c);
+ border:1px solid #ffffff30;border-radius:18px;
+ padding:22px;font-size:20px;line-height:1.8;
+ text-align:center;min-height:100px
+}
+button{
+ border:0;border-radius:30px;padding:12px 17px;margin:5px;
+ font-size:15px;font-weight:bold;cursor:pointer;
+ background:#ffdc8a;color:#271638
+}
+button:active{transform:scale(.97)}
+.secondary{background:#ffffff20;color:white;border:1px solid #ffffff40}
+.green{background:#25c76c;color:#092b18}
+.controls{text-align:center;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{
+ border:1px solid #ffffff30;background:#ffffff12;
+ color:white;border-radius:15px;padding:15px 8px;
+ cursor:pointer;font-size:15px
+}
+.tile span{display:block;font-size:25px;margin-bottom:7px}
+.message-list{display:grid;gap:10px}
+.msg{padding:14px;background:#ffffff12;border-radius:14px;line-height:1.7;border:1px solid #ffffff20}
+.msg button{margin:7px 3px 0 0}
+input{
+ width:100%;padding:13px;border-radius:12px;
+ border:1px solid #ffffff40;background:#ffffff12;
+ color:white;font-size:16px;margin:10px 0
+}
+::placeholder{color:#d9c9e8}
+.small{font-size:13px;color:#d9c9e8}
+footer{text-align:center;padding:25px 5px;color:#d9c6ec;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+ <div class="sun">🌅</div>
+ <h1>BHAROSA</h1>
+ <h2>❤️ भरोसा रखो ❤️</h2>
+ <p>टेंशन मत लो, हर मुश्किल के बाद एक नई सुबह आती है।</p>
+ <p>खुद पर विश्वास रखो, अपनों की कद्र करो और परमात्मा से उम्मीद बनाए रखो। 🙏</p>
+ <button onclick="daily()">✨ आज का विचार</button>
+</header>
+
+<section class="panel">
+ <h2>🌟 आज का खास संदेश</h2>
+ <div class="quote" id="dailyText">सब्र रखो, समय बदलता है। खुद पर भरोसा रखो। ❤️</div>
+ <div class="controls">
+  <button onclick="daily()">नया विचार</button>
+  <button class="green" onclick="shareText(document.getElementById('dailyText').textContent)">📲 शेयर</button>
+  <button class="secondary" onclick="speak(document.getElementById('dailyText').textContent)">🔊 सुनो</button>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>💫 अपनी पसंद का विषय चुनो</h2>
+ <div class="grid">
+  <button class="tile" onclick="showCategory('life')"><span>🌹</span>जिंदगी की बातें</button>
+  <button class="tile" onclick="showCategory('faith')"><span>🙏</span>भगवान पर भरोसा</button>
+  <button class="tile" onclick="showCategory('hope')"><span>🌅</span>उम्मीद और हौसला</button>
+  <button class="tile" onclick="showCategory('family')"><span>👨‍👩‍👦</span>परिवार और रिश्ते</button>
+  <button class="tile" onclick="showCategory('success')"><span>🏆</span>मेहनत और सफलता</button>
+  <button class="tile" onclick="showCategory('peace')"><span>🕊️</span>मन की शांति</button>
+ </div>
+</section>
+
+<section class="panel">
+ <h2 id="categoryTitle">❤️ प्रेरणादायक संदेश</h2>
+ <input id="search" placeholder="🔍 संदेश खोजें..." oninput="searchMessages()">
+ <div class="message-list" id="messages"></div>
+ <div class="controls">
+  <button onclick="showAll()">सभी संदेश</button>
+  <button class="secondary" onclick="randomMessage()">🎲 कोई भी संदेश</button>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>⭐ मेरे पसंदीदा संदेश</h2>
+ <div class="message-list" id="favorites"></div>
+</section>
+
+<section class="panel" style="text-align:center">
+ <h2>💖 एक छोटी सी याद</h2>
+ <p>हर दिन मुस्कुराने की एक वजह खोजो। जो तुम्हारे पास है उसकी कद्र करो, जो नहीं है उसके लिए मेहनत करो।</p>
+ <p>बीते हुए कल से सीखो, आज को अच्छे से जियो और आने वाले कल से उम्मीद रखो।</p>
+ <h2>🙏 विश्वास • उम्मीद • सब्र 🙏</h2>
+ <button class="green" onclick="shareText('BHAROSA ❤️ भरोसा रखो। खुद पर विश्वास रखो और उम्मीद बनाए रखो।')">📲 BHAROSA शेयर करो</button>
+</section>
+
+<footer>
+ <h2>❤️ BHAROSA ❤️</h2>
+ <p>एक अच्छी सोच, एक नई शुरुआत।</p>
+ <p>Created by<br><b>JAYPRATAP VISHWAKARMA</b></p>
+ <p class="small">भरोसा रखो • उम्मीद बनाए रखो • आगे बढ़ते रहो</p>
+</footer>
+</div>
+
+<script>
+const data={
+life:[
+"जिंदगी में हर दिन एक जैसा नहीं होता, इसलिए अच्छे और बुरे दोनों समय में धैर्य रखो।",
+"जो बीत गया उसे बदल नहीं सकते, लेकिन आज को बेहतर बना सकते हो।",
+"छोटी-छोटी खुशियों में भी जिंदगी की खूबसूरती छिपी होती है।",
+"अपनी जिंदगी की तुलना किसी और से मत करो, हर किसी का सफर अलग है।",
+"गलतियों से सीखना ही आगे बढ़ने का एक अच्छा तरीका है।",
+"जिंदगी अनमोल है, इसे प्यार और सम्मान से जियो।",
+"कभी-कभी रुककर सोचना भी आगे बढ़ने का हिस्सा होता है।",
+"हर सुबह अपने साथ एक नया अवसर लेकर आती है।",
+"दूसरों की खुशी में खुश रहना भी एक खूबसूरत आदत है।"
+],
+faith:[
+"परमात्मा पर विश्वास रखो और अपने कर्म ईमानदारी से करते रहो।",
+"प्रार्थना मन को शांति और सही रास्ते पर चलने की प्रेरणा दे सकती है।",
+"जो मिला है उसके लिए धन्यवाद करो और आगे के लिए मेहनत करो।",
+"विश्वास रखो, धैर्य रखो और सही कर्म करते रहो।",
+"भगवान से सिर्फ सफलता नहीं, सही रास्ते पर चलने की बुद्धि भी माँगो।",
+"अच्छे कर्म कभी व्यर्थ नहीं जाते।",
+"मन में प्रेम रखो, व्यवहार में विनम्रता रखो।",
+"हर दिन किसी के लिए एक अच्छा काम जरूर करो।",
+"श्रद्धा के साथ प्रयास भी जरूरी है।"
+],
+hope:[
+"अभी सब कुछ साफ नहीं दिख रहा तो भी उम्मीद मत छोड़ो।",
+"मुश्किल दिन हमेशा नहीं रहते, धीरे-धीरे रास्ते निकलते हैं।",
+"एक छोटा कदम भी बदलाव की शुरुआत हो सकता है।",
+"खुद पर भरोसा रखो, तुम सीख सकते हो और आगे बढ़ सकते हो।",
+"आज थोड़ा बेहतर बनने की कोशिश करो।",
+"टेंशन कम करो, समस्या को समझो और एक-एक कदम उठाओ।",
+"अंधेरी रात के बाद सूरज फिर निकलता है।",
+"उम्मीद वह रोशनी है जो आगे का रास्ता दिखाती है।",
+"खुद को समय दो, हर चीज तुरंत नहीं होती।"
+],
+family:[
+"माता-पिता का सम्मान और उनकी खुशियों का ध्यान रखना बहुत बड़ी बात है।",
+"परिवार का साथ जीवन की अनमोल खुशियों में से एक है।",
+"रिश्ते प्यार, भरोसे और सम्मान से मजबूत होते हैं।",
+"अपनों से बात करने के लिए समय जरूर निकालो।",
+"छोटी बातों पर रिश्तों को खराब मत करो।",
+"धन से ज्यादा कीमती अपनापन और अच्छा व्यवहार है।",
+"किसी की बात ध्यान से सुनना भी प्यार दिखाने का तरीका है।",
+"माफी माँगना और माफ करना रिश्तों को बेहतर बना सकता है।"
+],
+success:[
+"सफलता के लिए मेहनत के साथ धैर्य और सही योजना भी जरूरी है।",
+"हर दिन कुछ नया सीखना भविष्य को बेहतर बना सकता है।",
+"दूसरों से नहीं, अपने कल से बेहतर बनने की कोशिश करो।",
+"सपनों को पूरा करने के लिए छोटे लक्ष्य बनाओ।",
+"गलती हो जाए तो उससे सीखो और दोबारा प्रयास करो।",
+"मेहनत के साथ आराम और संतुलन भी जरूरी है।",
+"काम को छोटे हिस्सों में बाँटकर शुरू करो।",
+"समय का सही उपयोग तुम्हारी मदद कर सकता है।",
+"अपनी प्रगति को पहचानो, चाहे वह छोटी ही क्यों न हो।"
+],
+peace:[
+"कुछ देर शांत बैठो, गहरी साँस लो और अपने मन को समय दो।",
+"हर बात का जवाब तुरंत देना जरूरी नहीं होता।",
+"अपने मन की बात किसी भरोसेमंद व्यक्ति से साझा करना अच्छा है।",
+"दूसरों की राय से अपनी पूरी पहचान तय मत करो।",
+"नींद, आराम और अपनों के साथ समय बिताना जरूरी है।",
+"जो तुम्हारे नियंत्रण में नहीं है, उसे लेकर खुद को परेशान मत करो।",
+"अपने लिए भी थोड़ा समय निकालो।",
+"शांति की शुरुआत अपने व्यवहार से होती है।"
+]
+};
+const titles={
+life:"🌹 जिंदगी की बातें",faith:"🙏 भगवान पर भरोसा",
+hope:"🌅 उम्मीद और हौसला",family:"👨‍👩‍👦 परिवार और रिश्ते",
+success:"🏆 मेहनत और सफलता",peace:"🕊️ मन की शांति"
+};
+let current=[];
+let favorites=JSON.parse(localStorage.getItem("bharosaFavorites")||"[]");
+let active="all";
+
+function allMessages(){return Object.values(data).flat()}
+function render(list){
+ current=list;
+ const area=document.getElementById("messages");
+ area.innerHTML="";
+ if(!list.length){area.innerHTML="<p>कोई संदेश नहीं मिला।</p>";return}
+ list.forEach((m)=>{
+  const div=document.createElement("div");
+  div.className="msg";
+  const p=document.createElement("div");p.textContent=m;
+  const fav=document.createElement("button");
+  fav.className="secondary";
+  fav.textContent=favorites.includes(m)?"⭐ सेव है":"☆ पसंदीदा";
+  fav.onclick=()=>toggleFavorite(m);
+  const listen=document.createElement("button");
+  listen.className="secondary";listen.textContent="🔊 सुनो";
+  listen.onclick=()=>speak(m);
+  const share=document.createElement("button");
+  share.className="green";share.textContent="📲 शेयर";
+  share.onclick=()=>shareText(m);
+  div.append(p,fav,listen,share);area.appendChild(div);
+ });
+}
+function showCategory(key){
+ active=key;
+ document.getElementById("categoryTitle").textContent=titles[key];
+ document.getElementById("search").value="";
+ render(data[key]);
+}
+function showAll(){
+ active="all";
+ document.getElementById("categoryTitle").textContent="❤️ सभी प्रेरणादायक संदेश";
+ document.getElementById("search").value="";
+ render(allMessages());
+}
+function searchMessages(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const source=active==="all"?allMessages():data[active];
+ render(source.filter(m=>m.toLowerCase().includes(q)));
+}
+function daily(){
+ const list=allMessages();
+ const day=Math.floor(Date.now()/86400000);
+ document.getElementById("dailyText").textContent=list[day%list.length];
+}
+function randomMessage(){
+ const list=allMessages();
+ document.getElementById("dailyText").textContent=list[Math.floor(Math.random()*list.length)];
+}
+function toggleFavorite(m){
+ favorites=favorites.includes(m)?favorites.filter(x=>x!==m):[...favorites,m];
+ localStorage.setItem("bharosaFavorites",JSON.stringify(favorites));
+ render(current);renderFavorites();
+}
+function renderFavorites(){
+ const area=document.getElementById("favorites");area.innerHTML="";
+ if(!favorites.length){area.innerHTML="<p>अभी कोई पसंदीदा संदेश सेव नहीं है।</p>";return}
+ favorites.forEach(m=>{
+  const d=document.createElement("div");d.className="msg";
+  const p=document.createElement("div");p.textContent=m;
+  const b=document.createElement("button");b.className="secondary";
+  b.textContent="हटाएँ";b.onclick=()=>toggleFavorite(m);
+  const s=document.createElement("button");s.className="green";
+  s.textContent="शेयर";s.onclick=()=>shareText(m);
+  d.append(p,b,s);area.appendChild(d);
+ });
+}
+function speak(t){
+ if(!("speechSynthesis" in window)){alert("इस ब्राउज़र में आवाज़ की सुविधा उपलब्ध नहीं है।");return}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);
+ u.lang="hi-IN";u.rate=.9;speechSynthesis.speak(u);
+}
+function shareText(t){
+ const text=t+"\n\n❤️ BHAROSA - भरोसा रखो ❤️";
+ if(navigator.share){navigator.share({title:"BHAROSA",text:text,url:location.href}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text+"\n"+location.href).then(()=>alert("संदेश कॉपी हो गया!"));}
+ else{alert(text);}
+}
+daily();showAll();renderFavorites();
+</script>
+</body>
+</html>
